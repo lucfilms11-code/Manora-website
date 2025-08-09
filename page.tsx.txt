@@ -1,0 +1,515 @@
+"use client"
+
+import type React from "react"
+
+import { useEffect, useMemo, useState } from "react"
+import { Star, Menu } from "lucide-react"
+import { Button } from "@/components/ui/button"
+import { cn } from "@/lib/utils"
+
+export default function Page() {
+  const [mobileOpen, setMobileOpen] = useState(false)
+  const [emailSubmitted, setEmailSubmitted] = useState(false)
+  const year = useMemo(() => new Date().getFullYear(), [])
+
+  useEffect(() => {
+    // Scroll reveal animations
+    const els = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"))
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("show")
+            io.unobserve(e.target)
+          }
+        })
+      },
+      { threshold: 0.14 },
+    )
+    els.forEach((el) => io.observe(el))
+    return () => io.disconnect()
+  }, [])
+
+  return (
+    <div className="bg-black text-[color:var(--ink)] antialiased">
+      {/* Custom globals for this page */}
+      <style jsx global>{`
+      :root {
+        --brand: #007a74;
+        --ink: #f6f6f6;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      .glass {
+        background: rgba(255, 255, 255, 0.04);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+      }
+      .glow {
+        box-shadow: 0 0 40px rgba(0, 122, 116, 0.25);
+      }
+      .bg-spot {
+        position: absolute;
+        inset: -20% -10% auto -10%;
+        height: 420px;
+        z-index: -1;
+        background:
+          radial-gradient(600px 240px at 30% 20%, rgba(10, 182, 188, 0.25), transparent 60%),
+          radial-gradient(400px 200px at 80% 40%, rgba(4, 92, 67, 0.25), transparent 60%),
+          radial-gradient(300px 160px at 50% 90%, rgba(2, 27, 35, 0.35), transparent 60%);
+        filter: blur(18px);
+      }
+      .reveal {
+        opacity: 0;
+        transform: translateY(12px);
+        filter: blur(3px);
+        transition: all 0.7s ease;
+      }
+      .reveal.show {
+        opacity: 1;
+        transform: none;
+        filter: none;
+      }
+      .btn-brand {
+        background: linear-gradient(90deg, #0ab6bc, #045c43);
+        color: #000;
+      }
+      .ring-brand {
+        box-shadow: 0 0 30px rgba(10, 182, 188, 0.32);
+      }
+      ::selection {
+        background: rgba(10, 182, 188, 0.3);
+      }
+    `}</style>
+
+      {/* Header */}
+      <header className="fixed top-0 inset-x-0 z-50 border-b border-white/5 bg-black/70 backdrop-blur">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+          <a href="#top" className="flex items-center gap-3">
+            <span
+              className="inline-flex h-9 w-9 items-center justify-center rounded-xl glow"
+              style={{ background: "linear-gradient(135deg,#0AB6BC,#045C43)" }}
+              aria-hidden="true"
+            >
+              <Star size={18} className="text-[color:var(--ink)]" />
+            </span>
+            <span className="font-extrabold tracking-tight text-lg">Manora</span>
+          </a>
+
+          <nav className="hidden md:flex items-center gap-8 text-sm">
+            <a href="#features" className="text-white/80 hover:text-white">
+              Features
+            </a>
+            <a href="#pricing" className="text-white/80 hover:text-white">
+              Pricing
+            </a>
+            <a href="#how" className="text-white/80 hover:text-white">
+              How it works
+            </a>
+            <a href="#contact" className="text-white/80 hover:text-white">
+              Contact
+            </a>
+            <Button
+              asChild
+              className="ml-2 rounded-xl btn-brand ring-1 ring-[#0AB6BC]/40 ring-brand hover:brightness-110 transition h-9 px-4"
+            >
+              <a href="#try">Try Now</a>
+            </Button>
+          </nav>
+
+          <Button
+            variant="outline"
+            size="icon"
+            className="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/10 hover:bg-white/5 bg-transparent text-white"
+            aria-label="Open menu"
+            aria-expanded={mobileOpen}
+            aria-controls="mobileNav"
+            onClick={() => setMobileOpen((v) => !v)}
+          >
+            <Menu className="h-6 w-6" />
+            <span className="sr-only">Toggle navigation</span>
+          </Button>
+        </div>
+
+        <div
+          id="mobileNav"
+          className={cn("md:hidden border-t border-white/5 bg-black/90 backdrop-blur", mobileOpen ? "block" : "hidden")}
+        >
+          <div className="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-3">
+            <a href="#features" className="text-white/80 hover:text-white" onClick={() => setMobileOpen(false)}>
+              Features
+            </a>
+            <a href="#pricing" className="text-white/80 hover:text-white" onClick={() => setMobileOpen(false)}>
+              Pricing
+            </a>
+            <a href="#how" className="text-white/80 hover:text-white" onClick={() => setMobileOpen(false)}>
+              How it works
+            </a>
+            <a href="#contact" className="text-white/80 hover:text-white" onClick={() => setMobileOpen(false)}>
+              Contact
+            </a>
+            <Button
+              asChild
+              className="rounded-xl btn-brand ring-1 ring-[#0AB6BC]/40"
+              onClick={() => setMobileOpen(false)}
+            >
+              <a href="#try">Try Now</a>
+            </Button>
+          </div>
+        </div>
+      </header>
+
+      <main id="top" className="pt-24">
+        {/* Hero */}
+        <section className="relative overflow-hidden">
+          <div className="bg-spot" />
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+              <div data-reveal className="reveal space-y-6">
+                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.05]">
+                  Find local clients{" "}
+                  <span
+                    className="text-transparent bg-clip-text"
+                    style={{ backgroundImage: "linear-gradient(90deg,#0AB6BC,#045C43)" }}
+                  >
+                    in seconds
+                  </span>{" "}
+                  with AI
+                </h1>
+                <p className="text-lg text-white/70">
+                  {"Manora scans nearby businesses and gives you "}
+                  <strong>why they need you</strong>
+                  {" + "}
+                  <strong>what to say</strong>
+                  {"—instantly."}
+                </p>
+
+                <div id="try" className="glass ring-1 ring-white/10 rounded-2xl p-3">
+                  <div className="flex flex-col sm:flex-row gap-3">
+                    <input
+                      className="flex-1 bg-black/60 ring-1 ring-white/10 rounded-xl px-4 py-3 outline-none focus:ring-[#0AB6BC]/50 placeholder-white/40"
+                      placeholder="Service (e.g., Social media management)"
+                      defaultValue="Social media management"
+                      aria-label="Service"
+                    />
+                    <input
+                      className="flex-1 bg-black/60 ring-1 ring-white/10 rounded-xl px-4 py-3 outline-none focus:ring-[#0AB6BC]/50 placeholder-white/40"
+                      placeholder="Location (City, State)"
+                      defaultValue="Rockville, MD"
+                      aria-label="Location"
+                    />
+                    <Button asChild className="px-5 py-3 rounded-xl btn-brand ring-1 ring-[#0AB6BC]/40 ring-brand">
+                      <a href="#features" className="text-center">
+                        See how it works
+                      </a>
+                    </Button>
+                  </div>
+                  <p className="mt-2 text-xs text-white/50">
+                    Real search connects to Google Places in the app. This page is a preview.
+                  </p>
+                </div>
+
+                <div className="flex items-center gap-4 pt-2 text-white/60">
+                  <div className="inline-flex items-center gap-2">
+                    <span
+                      className="h-2.5 w-2.5 rounded-full"
+                      style={{ background: "#0AB6BC", boxShadow: "0 0 10px rgba(10,182,188,.8)" }}
+                      aria-hidden="true"
+                    />
+                    <span className="text-sm">AI pitch bullets</span>
+                  </div>
+                  <div className="inline-flex items-center gap-2">
+                    <span
+                      className="h-2.5 w-2.5 rounded-full"
+                      style={{ background: "#045C43", boxShadow: "0 0 10px rgba(4,92,67,.8)" }}
+                      aria-hidden="true"
+                    />
+                    <span className="text-sm">Quality leads only</span>
+                  </div>
+                </div>
+              </div>
+
+              <div data-reveal className="reveal">
+                <div className="glass ring-1 ring-white/10 rounded-2xl p-6">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <Card>
+                      <div className="text-sm text-white/60">Dentist · 4.1★</div>
+                      <div className="font-semibold">Bright Smile Dental</div>
+                      <ul className="mt-2 text-sm text-white/80 list-disc list-inside">
+                        <li>No intro video on homepage</li>
+                        <li>Few recent posts</li>
+                      </ul>
+                      <div className="mt-3 text-xs text-white/60">
+                        {`Pitch idea: “30-sec patient intro video + monthly tips Reels.”`}
+                      </div>
+                    </Card>
+                    <Card>
+                      <div className="text-sm text-white/60">Gym · 3.9★</div>
+                      <div className="font-semibold">MetroFit Gym</div>
+                      <ul className="mt-2 text-sm text-white/80 list-disc list-inside">
+                        <li>Outdated photos</li>
+                        <li>No testimonials</li>
+                      </ul>
+                      <div className="mt-3 text-xs text-white/60">
+                        {`Pitch idea: “Trainer tip Reels + 7-day trial geo-ads.”`}
+                      </div>
+                    </Card>
+                    <Card>
+                      <div className="text-sm text-white/60">Cafe · 4.3★</div>
+                      <div className="font-semibold">Cafe Montrose</div>
+                      <div className="mt-3 text-xs text-white/60">
+                        {`Pitch idea: “Menu flatlays + ‘Weekend Brunch’ story kit.”`}
+                      </div>
+                    </Card>
+                    <Card>
+                      <div className="text-sm text-white/60">Salon · 4.0★</div>
+                      <div className="font-semibold">Blue Finch Salon</div>
+                      <div className="mt-3 text-xs text-white/60">
+                        {`Pitch idea: “Before/After weekly + Book-Now link.”`}
+                      </div>
+                    </Card>
+                  </div>
+                  <p className="mt-3 text-xs text-white/60">Example cards — actual data/AI in the app.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Features */}
+        <section id="features" className="relative py-20">
+          <div className="bg-spot" style={{ height: 360 }} />
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div data-reveal className="reveal text-center mb-12">
+              <h2 className="text-3xl sm:text-4xl font-extrabold">Everything you need to land clients</h2>
+              <p className="text-white/60">Search → qualify → pitch — all in one place.</p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <FeatureCard index="01" title="Smart search">
+                Pull local businesses from Google Places with filters (rating, category, distance).
+              </FeatureCard>
+              <FeatureCard index="02" title="AI pitch">
+                Instant bullets: why they need you + first DM/email draft.
+              </FeatureCard>
+              <FeatureCard index="03" title="Workflow">
+                Save leads, add notes, export CSV. Simple pipeline without the bloat.
+              </FeatureCard>
+            </div>
+          </div>
+        </section>
+
+        {/* Pricing */}
+        <section id="pricing" className="relative py-20">
+          <div className="bg-spot" style={{ height: 360 }} />
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div data-reveal className="reveal text-center mb-10">
+              <h2 className="text-3xl sm:text-4xl font-extrabold">Simple pricing</h2>
+              <p className="text-white/60">Start free. Upgrade when you’re ready.</p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+              <PricingCard tier="Free" price="$0" note="/mo" highlight={false} cta="Get started" href="#try">
+                <li>5 searches / month</li>
+                <li>AI pitch bullets</li>
+                <li>Save up to 10 leads</li>
+              </PricingCard>
+
+              <PricingCard tier="Pro" price="$2.99" note="/mo" highlight badge="Popular" cta="Subscribe" href="#try">
+                <li>Unlimited searches</li>
+                <li>First-message drafts</li>
+                <li>Export CSV</li>
+              </PricingCard>
+            </div>
+          </div>
+        </section>
+
+        {/* How it works */}
+        <section id="how" className="relative py-20">
+          <div className="bg-spot" style={{ height: 360 }} />
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div data-reveal className="reveal text-center mb-10">
+              <h2 className="text-3xl sm:text-4xl font-extrabold">How it works</h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <StepCard step="Step 1" title="Describe">
+                Your service + target area.
+              </StepCard>
+              <StepCard step="Step 2" title="Generate">
+                Manora finds leads + compiles signals.
+              </StepCard>
+              <StepCard step="Step 3" title="Pitch">
+                Use AI bullets to DM/email fast.
+              </StepCard>
+            </div>
+          </div>
+        </section>
+
+        {/* Email capture */}
+        <section id="contact" className="relative py-20">
+          <div className="bg-spot" style={{ height: 360 }} />
+          <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div data-reveal className="reveal">
+              <h2 className="text-3xl sm:text-4xl font-extrabold">Want early access?</h2>
+              <p className="text-white/60 mt-2">Get invites + product updates.</p>
+
+              <form
+                className="mt-6 flex flex-col sm:flex-row gap-3 justify-center"
+                onSubmit={(e) => {
+                  e.preventDefault()
+                  setEmailSubmitted(true)
+                  const form = e.currentTarget
+                  const input = form.querySelector("input[type=email]") as HTMLInputElement | null
+                  if (input) input.value = ""
+                }}
+                aria-label="Email signup"
+              >
+                <input
+                  type="email"
+                  required
+                  placeholder="you@domain.com"
+                  className="flex-1 min-w-[240px] bg-black/60 ring-1 ring-white/10 rounded-xl px-4 py-3 outline-none focus:ring-[#0AB6BC]/50 placeholder-white/40"
+                  aria-label="Email address"
+                />
+                <Button type="submit" className="px-5 py-3 rounded-xl btn-brand ring-1 ring-[#0AB6BC]/40">
+                  Notify me
+                </Button>
+              </form>
+
+              <p
+                className={cn("mt-3 text-sm text-white/60", emailSubmitted ? "block" : "hidden")}
+                role="status"
+                aria-live="polite"
+              >
+                Thanks! Check your inbox.
+              </p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* Footer */}
+      <footer className="relative border-t border-white/5">
+        <div
+          className="absolute inset-x-0 bottom-0 h-[3px]"
+          style={{
+            background: "linear-gradient(90deg,transparent,#0AB6BC,#045C43,transparent)",
+            boxShadow: "0 0 30px rgba(10,182,188,.5)",
+            opacity: 0.6,
+          }}
+        />
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="text-white/60 text-sm">
+            © <span>{year}</span> Manora. All rights reserved.
+          </div>
+          <ul className="flex items-center gap-6 text-sm text-white/70">
+            <li>
+              <a href="#" className="hover:text-white/90">
+                About
+              </a>
+            </li>
+            <li>
+              <a href="#" className="hover:text-white/90">
+                Privacy
+              </a>
+            </li>
+            <li>
+              <a href="#" className="hover:text-white/90">
+                Terms
+              </a>
+            </li>
+            <li>
+              <a href="#contact" className="hover:text-white/90">
+                Contact
+              </a>
+            </li>
+          </ul>
+          <div className="text-white/60 text-sm">
+            Built with <span aria-hidden="true">❤️</span> by <span className="font-semibold">MiladiCode</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+  )
+}
+
+function Card({ children }: { children: React.ReactNode }) {
+  return <div className="rounded-xl glass ring-1 ring-white/10 p-4">{children}</div>
+}
+
+function FeatureCard({
+  index,
+  title,
+  children,
+}: {
+  index: string
+  title: string
+  children: React.ReactNode
+}) {
+  return (
+    <div data-reveal className="glass ring-1 ring-white/10 rounded-2xl p-6 reveal">
+      <div className="text-sm text-white/60 mb-1">{index}</div>
+      <h3 className="font-bold text-xl mb-2">{title}</h3>
+      <p className="text-white/70 text-sm">{children}</p>
+    </div>
+  )
+}
+
+function PricingCard({
+  tier,
+  price,
+  note,
+  badge,
+  highlight,
+  href,
+  cta,
+  children,
+}: {
+  tier: string
+  price: string
+  note: string
+  badge?: string
+  highlight?: boolean
+  href: string
+  cta: string
+  children: React.ReactNode
+}) {
+  return (
+    <div
+      data-reveal
+      className={cn(
+        "relative glass ring-1 ring-white/10 rounded-2xl p-6 hover:-translate-y-0.5 transition reveal",
+        highlight ? "" : "",
+      )}
+      style={highlight ? { boxShadow: "0 0 40px rgba(10,182,188,.2)" } : undefined}
+    >
+      {badge ? (
+        <div
+          className="absolute -mt-3 right-6 text-xs px-2 py-1 rounded font-bold"
+          style={{ background: "#0AB6BC", color: "#000" }}
+          aria-label={`${badge} plan`}
+        >
+          {badge}
+        </div>
+      ) : null}
+      <h3 className="text-xl font-bold">{tier}</h3>
+      <p className="text-4xl font-extrabold mt-2">
+        {price}
+        <span className="text-base font-semibold text-white/60">{note}</span>
+      </p>
+      <ul className="mt-4 space-y-2 text-white/80 text-sm">{children}</ul>
+      <Button asChild className="mt-5 rounded-xl btn-brand ring-1 ring-[#0AB6BC]/40">
+        <a href={href}>{cta}</a>
+      </Button>
+    </div>
+  )
+}
+
+function StepCard({ step, title, children }: { step: string; title: string; children: React.ReactNode }) {
+  return (
+    <div data-reveal className="glass ring-1 ring-white/10 rounded-2xl p-6 reveal">
+      <div className="text-sm text-white/60 mb-1">{step}</div>
+      <h4 className="font-bold text-lg">{title}</h4>
+      <p className="text-white/70 text-sm">{children}</p>
+    </div>
+  )
+}
